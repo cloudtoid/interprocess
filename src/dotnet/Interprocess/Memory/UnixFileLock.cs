@@ -15,8 +15,9 @@ internal static partial class UnixFileLock
     {
         // Lock the directory itself: its inode must stay in place while queues are active.
         // Native open avoids FileStream's implicit, nonblocking sharing locks.
-        var closeOnExec = OperatingSystem.IsMacOS() ? 0x1000000
-            : OperatingSystem.IsFreeBSD() ? 0x100000 : 0x80000;
+        var closeOnExec = OperatingSystem.IsMacOS()
+            ? 0x1000000
+            : (OperatingSystem.IsFreeBSD() ? 0x100000 : 0x80000);
         var descriptor = Open(directory, closeOnExec);
         if (descriptor < 0)
         {

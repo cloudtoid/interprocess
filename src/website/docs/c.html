@@ -1,12 +1,12 @@
 <p class="doc-lead">A compact C ABI for shared-memory messaging, with opaque handles, explicit status codes, and caller-controlled ownership.</p>
-<p class="doc-source"><a href="https://github.com/cloudtoid/interprocess/blob/main/src/c/include/interprocess.h">Public C header ↗</a> · <a href="https://github.com/cloudtoid/interprocess/releases/tag/native-v3.0.1">Prebuilt SDK downloads ↗</a></p>
+<p class="doc-source"><a href="https://github.com/cloudtoid/interprocess/blob/main/src/c/include/interprocess.h">Public C header ↗</a> · <a href="https://github.com/cloudtoid/interprocess/releases/latest">Prebuilt SDK downloads ↗</a></p>
 <h2 id="install">Install the SDK</h2>
 <p>Download the archive for your platform. This example uses the GitHub CLI on macOS Apple Silicon:</p>
-<pre><code class="language-bash">gh release download native-v3.0.1 --repo cloudtoid/interprocess --pattern "*-darwin-arm64.tar.gz"
+<pre><code class="language-bash">gh release download --repo cloudtoid/interprocess --pattern "*-darwin-arm64.tar.gz" --output cloudtoid-sdk.tar.gz
 mkdir -p cloudtoid-sdk
-tar -xzf cloudtoid-interprocess-3.0.1-darwin-arm64.tar.gz -C cloudtoid-sdk --strip-components=1
+tar -xzf cloudtoid-sdk.tar.gz -C cloudtoid-sdk --strip-components=1
 export PKG_CONFIG_PATH="$PWD/cloudtoid-sdk/lib/pkgconfig:$PKG_CONFIG_PATH"</code></pre>
-<p>Other archive suffixes are <code>darwin-x64</code>, <code>linux-arm64</code>, <code>linux-x64</code>, and <code>win32-x64</code>. Replace the suffix in both archive names. Linux prebuilt libraries require glibc 2.34 or later.</p>
+<p>Other archive suffixes are <code>darwin-x64</code>, <code>linux-arm64</code>, <code>linux-x64</code>, and <code>win32-x64</code>. Replace the suffix in the download pattern. Linux prebuilt libraries require glibc 2.34 or later.</p>
 <p>On Windows, extract the archive, set <code>PKG_CONFIG_PATH</code> to its <code>lib/pkgconfig</code> directory, and add its <code>lib</code> directory to <code>PATH</code> for the DLL. Link against the import library. The header can also be included from C++.</p>
 <p>On Unix, compile a C program with pkg-config; the SDK flags include the runtime library search path:</p>
 <pre><code class="language-bash">cc example.c -o example $(pkg-config --cflags --libs cloudtoid-interprocess)
