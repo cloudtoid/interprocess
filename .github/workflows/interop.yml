@@ -59,7 +59,8 @@ jobs:
   runtimes:
     name: Python ${{ matrix.python }} / Node ${{ matrix.node }}
     needs: interop
-    runs-on: ubuntu-latest
+    # setup-python does not provide Python 3.9 on Ubuntu 26.04.
+    runs-on: ${{ matrix.python == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
