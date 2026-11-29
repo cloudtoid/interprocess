@@ -13,7 +13,7 @@ python -m venv .venv</code></pre>
 <pre><code class="language-bash">python -m pip install cloudtoid-interprocess
 cargo new sender
 cd sender
-cargo add cloudtoid-interprocess@3.0.1
+cargo add cloudtoid-interprocess
 cd ..</code></pre>
 <h2 id="receiver">Write the Python subscriber</h2>
 <p>Save this as <code>receive.py</code> in <code>ipc-demo</code>. It opens the queue before printing <code>Ready</code>, then waits up to 60 seconds for each message.</p>

@@ -16,7 +16,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "cloudtoid-interprocess"
-version = "3.0.2"
+version = "3.0.3"
 dependencies = [
  "libc",
  "windows-sys",
@@ -24,14 +24,14 @@ dependencies = [
 
 [[package]]
 name = "cloudtoid-interprocess-ffi"
-version = "3.0.2"
+version = "3.0.3"
 dependencies = [
  "cloudtoid-interprocess",
 ]
 
 [[package]]
 name = "cloudtoid-interprocess-node"
-version = "3.0.2"
+version = "3.0.3"
 dependencies = [
  "cloudtoid-interprocess",
  "napi",
@@ -41,7 +41,7 @@ dependencies = [
 
 [[package]]
 name = "cloudtoid-interprocess-python"
-version = "3.0.2"
+version = "3.0.3"
 dependencies = [
  "cloudtoid-interprocess",
  "pyo3",

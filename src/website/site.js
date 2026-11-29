@@ -20,8 +20,8 @@ const installation = {
     "go get github.com/cloudtoid/interprocess/src/go/v3@latest"
   ],
   "C": [
-    "macOS Apple Silicon example, using the GitHub CLI. For other platforms, choose darwin-x64, linux-arm64, linux-x64, or win32-x64 in both archive names. See the C guide for Windows setup.",
-    "gh release download native-v3.0.1 --repo cloudtoid/interprocess --pattern \"*-darwin-arm64.tar.gz\"\nmkdir -p cloudtoid-sdk\ntar -xzf cloudtoid-interprocess-3.0.1-darwin-arm64.tar.gz -C cloudtoid-sdk --strip-components=1\nexport PKG_CONFIG_PATH=\"$PWD/cloudtoid-sdk/lib/pkgconfig:$PKG_CONFIG_PATH\""
+    "macOS Apple Silicon example, using the GitHub CLI. For other platforms, choose darwin-x64, linux-arm64, linux-x64, or win32-x64 in the download pattern. See the C guide for Windows setup.",
+    "gh release download --repo cloudtoid/interprocess --pattern \"*-darwin-arm64.tar.gz\" --output cloudtoid-sdk.tar.gz\nmkdir -p cloudtoid-sdk\ntar -xzf cloudtoid-sdk.tar.gz -C cloudtoid-sdk --strip-components=1\nexport PKG_CONFIG_PATH=\"$PWD/cloudtoid-sdk/lib/pkgconfig:$PKG_CONFIG_PATH\""
   ]
 };
 const examples = {
