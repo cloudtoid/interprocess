@@ -5,7 +5,7 @@ internal sealed class SemaphoreMacOS : IInterprocessSemaphoreWaiter
     private const string HandleNamePrefix = "/ct3ip.";
     private readonly string name;
     private readonly bool deleteOnDispose;
-    private IntPtr handle;
+    private nint handle;
 
     internal SemaphoreMacOS(string name, bool deleteOnDispose = false)
     {
@@ -34,8 +34,8 @@ internal sealed class SemaphoreMacOS : IInterprocessSemaphoreWaiter
 
     private void DisposeCore()
     {
-        var current = Interlocked.Exchange(ref handle, IntPtr.Zero);
-        if (current == IntPtr.Zero)
+        var current = Interlocked.Exchange(ref handle, nint.Zero);
+        if (current == nint.Zero)
             return;
 
         Interop.Close(current);

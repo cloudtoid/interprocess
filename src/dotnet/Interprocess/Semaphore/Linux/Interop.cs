@@ -24,10 +24,10 @@ internal static partial class Interop
 
     private static unsafe int Error => Marshal.GetLastWin32Error();
 
-    internal static IntPtr CreateOrOpenSemaphore(string name, uint initialCount)
+    internal static nint CreateOrOpenSemaphore(string name, uint initialCount)
     {
         var handle = SemaphoreOpen(name, OCREAT, (uint)PosixFilePermissions.ACCESSPERMS, initialCount);
-        if (handle != IntPtr.Zero)
+        if (handle != nint.Zero)
             return handle;
 
         throw Error switch
@@ -45,7 +45,7 @@ internal static partial class Interop
         };
     }
 
-    internal static void Release(IntPtr handle)
+    internal static void Release(nint handle)
     {
         if (SemaphorePost(handle) == 0)
             return;
@@ -58,7 +58,7 @@ internal static partial class Interop
         };
     }
 
-    internal static void Close(IntPtr handle)
+    internal static void Close(nint handle)
     {
         if (SemaphoreClose(handle) == 0)
             return;
@@ -84,7 +84,7 @@ internal static partial class Interop
         };
     }
 
-    internal static bool Wait(IntPtr handle, int millisecondsTimeout)
+    internal static bool Wait(nint handle, int millisecondsTimeout)
     {
         if (millisecondsTimeout == Timeout.Infinite)
         {
@@ -109,7 +109,7 @@ internal static partial class Interop
         return Wait(handle, timeout);
     }
 
-    private static void Wait(IntPtr handle)
+    private static void Wait(nint handle)
     {
         if (SemaphoreWait(handle) == 0)
             return;
@@ -122,7 +122,7 @@ internal static partial class Interop
         };
     }
 
-    private static bool Wait(IntPtr handle, PosixTimespec timeout)
+    private static bool Wait(nint handle, PosixTimespec timeout)
     {
         if (SemaphoreTimedWait(handle, ref timeout) == 0)
             return true;
@@ -137,23 +137,23 @@ internal static partial class Interop
     }
 
     [LibraryImport(Lib, EntryPoint = "sem_open", SetLastError = true, StringMarshalling = StringMarshalling.Utf8)]
-    private static partial IntPtr SemaphoreOpen(string name, int oflag, uint mode, uint value);
+    private static partial nint SemaphoreOpen(string name, int oflag, uint mode, uint value);
 
     [LibraryImport(Lib, EntryPoint = "sem_post", SetLastError = true)]
-    private static partial int SemaphorePost(IntPtr handle);
+    private static partial int SemaphorePost(nint handle);
 
     [LibraryImport(Lib, EntryPoint = "sem_wait", SetLastError = true)]
-    private static partial int SemaphoreWait(IntPtr handle);
+    private static partial int SemaphoreWait(nint handle);
 
     [LibraryImport(Lib, EntryPoint = "sem_trywait", SetLastError = true)]
-    private static partial int SemaphoreTryWait(IntPtr handle);
+    private static partial int SemaphoreTryWait(nint handle);
 
     [LibraryImport(Lib, EntryPoint = "sem_timedwait", SetLastError = true)]
-    private static partial int SemaphoreTimedWait(IntPtr handle, ref PosixTimespec abs_timeout);
+    private static partial int SemaphoreTimedWait(nint handle, ref PosixTimespec abs_timeout);
 
     [LibraryImport(Lib, EntryPoint = "sem_unlink", SetLastError = true, StringMarshalling = StringMarshalling.Utf8)]
     private static partial int SemaphoreUnlink(string name);
 
     [LibraryImport(Lib, EntryPoint = "sem_close", SetLastError = true)]
-    private static partial int SemaphoreClose(IntPtr handle);
+    private static partial int SemaphoreClose(nint handle);
 }

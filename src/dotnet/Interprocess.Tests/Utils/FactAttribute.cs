@@ -13,17 +13,19 @@ public sealed class FactAttribute : Xunit.FactAttribute
 
     public override string? Skip
     {
-        get
-        {
-            if (base.Skip is not null || CurrentPlatform is null)
-                return base.Skip;
-
-            if ((Platforms & CurrentPlatform) == 0)
-                return $"Skipped on {CurrentPlatform}";
-
-            return null;
-        }
+        get => GetSkipReason();
         set => base.Skip = value;
+    }
+
+    private string? GetSkipReason()
+    {
+        if (base.Skip is not null || CurrentPlatform is null)
+            return base.Skip;
+
+        if ((Platforms & CurrentPlatform) == 0)
+            return $"Skipped on {CurrentPlatform}";
+
+        return null;
     }
 
     private static Platform? GetPlatform()
